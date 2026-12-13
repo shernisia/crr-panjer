@@ -124,6 +124,73 @@ body.crr-popout{width:100%;max-width:none;margin:0;box-shadow:none;background:wh
 @media(max-width:700px){.tech-intro{padding:14px 12px}.tech-nav{grid-template-columns:1fr;gap:2px}.tech-section{padding-top:18px}.tech-section h3{font-size:23px}.tech-equation{font-size:15px;text-align:left;padding:12px 8px}.tech-terms{grid-template-columns:92px minmax(0,1fr);font-size:15px}.tech-terms dt,.tech-terms dd{padding:7px 6px}}
 @media print{.tech-section h3,.tech-section h4{break-after:avoid}.tech-equation{break-inside:avoid;overflow:visible;font-size:13px}.tech-nav{display:none}.tech-intro{break-inside:avoid}}
 </style></head><body>
+<!-- Insert immediately after the opening <body> tag in Panjer index.html. -->
+<style>
+#crr-terms { box-sizing:border-box; position:fixed; inset:0; z-index:2147483647; display:grid; place-items:center; padding:16px; background:rgba(20,20,20,.78); font:16px/1.5 Georgia,serif; color:#1a1a1a; }
+#crr-terms[hidden] {display:none!important;}
+#crr-terms * {box-sizing:border-box;}
+#crr-terms-panel {width:min(680px,100%); max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow:auto; background:#f8f8f8; border-top:5px solid #c9943a; border-radius:10px; padding:clamp(18px,4vw,32px); box-shadow:0 16px 60px #0006;}
+#crr-terms h2 {font:600 25px/1.2 Georgia,serif;margin:8px 0 18px;}
+#crr-terms h3 {font:600 18px/1.3 Georgia,serif;margin:16px 0 6px;}
+#crr-terms p {font:16px/1.5 Georgia,serif;margin:0 0 10px;color:#333;}
+#crr-terms-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+#crr-terms button,#crr-terms a {font:600 16px/1.3 Georgia,serif;padding:12px 18px;border-radius:5px;border:1px solid #1a1a1a;cursor:pointer;text-decoration:none;text-align:center;}
+#crr-terms-accept {background:#c9943a;color:#1a1a1a;}
+#crr-terms-decline {background:white;color:#1a1a1a;}
+#crr-terms :focus-visible {outline:3px solid #1a7a9a;outline-offset:3px;}
+</style>
+<div id="crr-terms" role="dialog" aria-modal="true" aria-labelledby="crr-terms-title">
+ <section id="crr-terms-panel" tabindex="-1">
+ <p style="color:#856020;font-weight:bold">CostRiskReliability™ · Panjer Annual Loss Calculator</p>
+ <h2 id="crr-terms-title">Data Privacy, Terms of Use and Limitation of Liability</h2>
+ <h3>Data privacy</h3>
+ <p>Data entered or imported into this calculator is processed locally in your browser for temporary calculations. Calculation data is not transmitted to, collected by, or stored by IRX, LLC.</p>
+ <h3>Authorization and confidentiality</h3>
+ <p>Do not enter or import company-owned, confidential, proprietary or sensitive data without the explicit authorization of your organization. You are responsible for compliance with applicable policies, confidentiality obligations and data protection requirements.</p>
+ <h3>Disclaimer and limitation of liability</h3>
+ <p>This calculator is provided as is for educational, informational and analytical purposes, without warranties of accuracy, completeness, reliability or fitness for a particular purpose. Results are statistical estimates, not guarantees of future losses.</p>
+ <p>To the fullest extent permitted by applicable law, IRX, LLC assumes no responsibility or liability for data entered, imported, transmitted or disclosed by users; unauthorized use of information; errors or omissions in results; financial, operational, maintenance or business decisions; or direct, indirect, incidental or consequential losses or damages arising from use of the calculator.</p>
+ <p>You assume responsibility for your data, interpretation of results and subsequent actions. <strong>Use this calculator at your own risk.</strong></p>
+ <div id="crr-terms-actions"><button type="button" id="crr-terms-accept">I Have Read and Agree</button><a id="crr-terms-decline" href="https://www.costriskreliability.com/">Decline and Exit</a></div>
+ </section>
+</div>
+<script>
+(function(){
+ const modal=document.getElementById('crr-terms');
+ const panel=document.getElementById('crr-terms-panel');
+ const accept=document.getElementById('crr-terms-accept');
+ const decline=document.getElementById('crr-terms-decline');
+ const changed=new Set();
+ const oldOverflow=document.documentElement.style.overflow;
+ let accepted=false;
+ document.documentElement.style.overflow='hidden';
+ function lock(){
+   for(const el of document.body.children){
+     if(el!==modal && !el.inert && !['SCRIPT','STYLE','LINK'].includes(el.tagName)){el.inert=true;changed.add(el);}
+   }
+ }
+ const observer=new MutationObserver(lock);
+ observer.observe(document.body,{childList:true}); lock();
+ panel.focus();
+ function trap(e){
+   if(accepted)return;
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();}
+   if(e.key==='Tab'){
+     if(![accept,decline].includes(document.activeElement)||(!e.shiftKey&&document.activeElement===decline)||(e.shiftKey&&document.activeElement===accept)){
+       e.preventDefault();(e.shiftKey?decline:accept).focus();
+     }
+   }
+ }
+ document.addEventListener('keydown',trap,true);
+ accept.addEventListener('click',function(){
+   accepted=true;observer.disconnect();document.removeEventListener('keydown',trap,true);
+   changed.forEach(el=>{el.inert=false;});document.documentElement.style.overflow=oldOverflow;
+   modal.hidden=true;
+ });
+})();
+</script>
+
+
 <div class="crr-store-banner"><a class="crr-store-link" href="https://apps.microsoft.com/detail/9p4n2th8klv0?hl=en-US&amp;gl=US&amp;ocid=pdpshare" target="_blank" rel="noopener noreferrer" aria-label="Get CRR software from the Microsoft Store (opens in new tab)"><img src="data:image/webp;base64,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" alt="" width="40" height="40"><span><strong>Get CRR™ Software</strong><small>Available on the Microsoft Store ↗</small></span></a></div>
 <header class="hero"><h1>Annual Loss Analysis — <span>CRR™</span></h1><p class="hero-sub">Industrial Actuarial Risk Management (iARM™) · Panjer recursion</p><p class="hero-tagline">Quantify · Prioritize · Mitigate · Communicate</p></header>
 <main>
